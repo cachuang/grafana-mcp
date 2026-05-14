@@ -1,0 +1,71 @@
+{
+  "待辦事項": {
+    "url": "https://jsonplaceholder.typicode.com/todos",
+    "response_sample": [
+      { "id": 1, "userId": 3, "title": "Review PR #42", "completed": false },
+      { "id": 2, "userId": 1, "title": "Deploy to staging", "completed": true }
+    ],
+    "rootSelector": "",
+    "fields": {
+      "id": "id",
+      "owner": "userId",
+      "step": "title",
+      "status": "completed",
+      "createdAt": null
+    }
+  },
+  "系統A_案件追蹤": {
+    "url": "https://my-company.com/api/cases",
+    "response_sample": {
+      "result": {
+        "cases": [
+          { "case_id": "C001", "assignee": "Alice", "stage": "審核中", "state": "open", "openDate": "2025-04-28T09:00:00Z", "priority": "high", "category": "退款" },
+          { "case_id": "C002", "assignee": "Bob",   "stage": "已結案", "state": "done", "openDate": "2025-04-29T11:30:00Z", "priority": "low",  "category": "詢問" }
+        ]
+      }
+    },
+    "rootSelector": "result.cases",
+    "fields": {
+      "id": "case_id",
+      "owner": "assignee",
+      "step": "stage",
+      "status": "state",
+      "createdAt": "openDate",
+      "extra": ["priority", "category"]
+    }
+  },
+  "系統B_訂單": {
+    "url": "https://my-company.com/api/orders",
+    "response_sample": {
+      "data": [
+        { "order_id": "ORD-001", "user": "Charlie", "flow": "出貨中", "flag": "active", "timestamp": "2025-04-30T08:00:00Z", "amount": 1200 },
+        { "order_id": "ORD-002", "user": "Diana",   "flow": "已完成", "flag": "done",   "timestamp": "2025-05-01T10:00:00Z", "amount": 350  }
+      ]
+    },
+    "rootSelector": "data",
+    "fields": {
+      "id": "order_id",
+      "owner": "user",
+      "step": "flow",
+      "status": "flag",
+      "createdAt": "timestamp",
+      "extra": ["amount"]
+    }
+  },
+  "系統C_客服單": {
+    "url": "https://my-company.com/api/tickets",
+    "response_sample": [
+      { "ticketNo": "T-001", "pic": "Eve",   "currentStep": "等待回覆", "statusCode": "pending", "createTime": "2025-04-30T07:00:00Z", "channel": "email" },
+      { "ticketNo": "T-002", "pic": "Frank", "currentStep": "已解決",   "statusCode": "resolved","createTime": "2025-05-01T09:15:00Z", "channel": "phone" }
+    ],
+    "rootSelector": "",
+    "fields": {
+      "id": "ticketNo",
+      "owner": "pic",
+      "step": "currentStep",
+      "status": "statusCode",
+      "createdAt": "createTime",
+      "extra": ["channel"]
+    }
+  }
+}
